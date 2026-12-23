@@ -1,12 +1,12 @@
 # TikTok captions
 
-## Video 7: The Tank With Nine-Metre Wheels
-Post it on 2026-12-23 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
+## Video 8: The Rocket Wheel That Chased Its Own Generals
+Post it on 2026-12-24 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
 
 ~~~~text
-Nine-metre wheels, two huge engines, and it got stuck because of one tiny wheel. 🛞 True story (1915). Who do you blame: the inventor, or the tiny wheel?
+Two giant wheels, 70 rockets, zero steering. 🚀 They tested it on a holiday beach. True story (1943). Where would you stand on test day?
 
-#history #animation #truestory #tsartank #inventions
+#history #animation #truestory #panjandrum #inventions
 
-3D models (Sketchfab, CC BY 4.0, changed by us): "Tank ww1 Tsar" by mudroljub, "Ford Model T roadster" by BeArt, "Old Cart" by Lyskilde, "HORSE [DRAFT HORSE]" by BlueMesh.
+3D models (Sketchfab, CC BY 4.0, changed by us): "1938 Vairogs V8 flatbed truck (Ford based)" by Libau Media, "Willy Jeep" by AnilG, "seagull v1" by Julian Johnson-Mortimer.
 ~~~~
