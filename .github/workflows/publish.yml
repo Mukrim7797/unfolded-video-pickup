@@ -1,0 +1,60 @@
+name: Publish on time
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  push:
+    branches: [main]
+    paths: [plan.json]
+permissions:
+  contents: read
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Publish what is due
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cat > run.mjs <<'END_OF_FILE'
+          // Publishes prepared Instagram reels at their time. plan.json holds only times and container numbers, no secrets.
+          const { IG_TOKEN: T, GH_TOKEN: GH, REPO } = process.env, HUB = process.env.HUB || 'https://api.github.com', G = (process.env.GRAPH || 'https://graph.facebook.com') + '/v27.0/';
+          const MIN = 60e3, WINDOW = 120 * MIN, LATE = 12 * 60 * MIN, sleep = ms => new Promise(r => setTimeout(r, ms));
+          async function get(url, opt) {
+            const r = await fetch(url, { ...opt, signal: AbortSignal.timeout(60e3) }), j = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(`${new URL(url).host} ${r.status}: ${j.error?.message || j.message || ''}`);
+            return j;
+          }
+          const plan = () => get(`${HUB}/repos/${REPO}/contents/plan.json`, { headers: { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github.raw+json' } });
+          const ig = (path, form) => get(G + path, { method: form ? 'POST' : 'GET', headers: { Authorization: `Bearer ${T}` }, body: form && new URLSearchParams(form) });
+          let p = await plan().catch(e => { if (/ 404/.test(e.message)) return {}; throw e; });
+          if (!p.account) { console.log('Not set up yet.'); process.exit(0); }
+          if (!T) { console.log('The secret IG_TOKEN is missing.'); process.exit(1); }
+          await ig(`${p.account}?fields=id`); console.log('The Instagram key works.');
+          const done = new Set(), tries = {}; let bad = false;
+          for (;;) {
+            // The plan is read again every time, so a cancelled post is never published.
+            const seen = await plan().catch(e => (console.log(e.message), null));
+            if (seen) {
+              p = seen; const open = p.posts.filter(x => !done.has(x.container) && x.due - Date.now() < WINDOW && Date.now() - x.due < LATE);
+              if (!open.length) break;
+              for (const x of open.filter(x => x.due <= Date.now())) {
+                const fail = m => { console.log(`Video ${x.number}: ${m}`); done.add(x.container); if (Date.now() - x.due < 30 * MIN) bad = true; };
+                try {
+                  const s = (await ig(`${x.container}?fields=status_code`)).status_code;
+                  if (s === 'PUBLISHED') done.add(x.container);
+                  else if (s === 'FINISHED') { await ig(`${p.account}/media_publish`, { creation_id: x.container }); console.log(`Video ${x.number}: published`); done.add(x.container); }
+                  else if (s !== 'IN_PROGRESS') fail(`Instagram says ${s}`);
+                } catch (e) { console.log(`Video ${x.number}: ${e.message}`); tries[x.container] = (tries[x.container] || 0) + 1; if (tries[x.container] >= 10) fail('gave up'); }
+              }
+            } else if ((tries.plan = (tries.plan || 0) + 1) > 20) { bad = true; break; }
+            const next = Math.min(...p.posts.filter(x => !done.has(x.container) && x.due > Date.now()).map(x => x.due - Date.now()));
+            await sleep(Math.min(Number(process.env.STEP) || 30e3, Math.max(next, 200)));
+          }
+          process.exit(bad ? 1 : 0);
+          END_OF_FILE
+          node run.mjs
