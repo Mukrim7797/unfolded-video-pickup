@@ -12,7 +12,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 345
+    # GitHub often starts the timetable hours late, so one run waits up to 10 hours, in two turns.
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        turn: [1, 2]
     steps:
       - name: Publish what is due
         env:
@@ -23,7 +29,7 @@ jobs:
           cat > run.mjs <<'END_OF_FILE'
           // Publishes prepared Instagram reels at their time. plan.json holds only times and container numbers, no secrets.
           const { IG_TOKEN: T, GH_TOKEN: GH, REPO } = process.env, HUB = process.env.HUB || 'https://api.github.com', G = (process.env.GRAPH || 'https://graph.facebook.com') + '/v27.0/';
-          const MIN = 60e3, WINDOW = 120 * MIN, LATE = 12 * 60 * MIN, sleep = ms => new Promise(r => setTimeout(r, ms));
+          const MIN = 60e3, WINDOW = 600 * MIN, STOP = Date.now() + (Number(process.env.TURN) || 325 * MIN), LATE = 12 * 60 * MIN, sleep = ms => new Promise(r => setTimeout(r, ms));
           async function get(url, opt) {
             const r = await fetch(url, { ...opt, signal: AbortSignal.timeout(60e3) }), j = await r.json().catch(() => ({}));
             if (!r.ok) throw new Error(`${new URL(url).host} ${r.status}: ${j.error?.message || j.message || ''}`);
@@ -37,6 +43,7 @@ jobs:
           await ig(`${p.account}?fields=id`); console.log('The Instagram key works.');
           const done = new Set(), tries = {}; let bad = false;
           for (;;) {
+            if (Date.now() > STOP) { console.log('The next turn goes on waiting.'); break; } // GitHub ends a job after 6 hours
             // The plan is read again every time, so a cancelled post is never published.
             const seen = await plan().catch(e => (console.log(e.message), null));
             if (seen) {
