@@ -1,12 +1,12 @@
 # TikTok captions
 
-## Video 8: The Rocket Wheel That Chased Its Own Generals
-Post it on 2026-12-24 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
+## Video 9: The Car Designed Around a Basket of Eggs
+Post it on 2026-12-25 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
 
 ~~~~text
-Two giant wheels, 70 rockets, zero steering. 🚀 They tested it on a holiday beach. True story (1943). Where would you stand on test day?
+The boss's only rule: don't break the eggs. 🥚 Paris laughed. Then they sold millions. True story. Would your car pass the egg test?
 
-#history #animation #truestory #panjandrum #inventions
+#history #animation #truestory #citroen2cv #cars
 
-3D models (Sketchfab, CC BY 4.0, changed by us): "1938 Vairogs V8 flatbed truck (Ford based)" by Libau Media, "Willy Jeep" by AnilG, "seagull v1" by Julian Johnson-Mortimer.
+3D models (Sketchfab, CC BY 4.0, changed by us): "Citroën 2 CV" by helijah, "Old Cart" by Lyskilde, "Ford Model T roadster" by BeArt, "HORSE [DRAFT HORSE]" by BlueMesh, "seagull v1" by Julian Johnson-Mortimer.
 ~~~~
