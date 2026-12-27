@@ -1,12 +1,12 @@
 # TikTok captions
 
-## Video 11: The Car Race From New York to Paris
-Post it on 2026-12-27 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
+## Video 12: Why Idaho Threw 76 Beavers Out of a Plane
+Post it on 2026-12-28 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
 
 ~~~~text
-New York to Paris. By car. In 1908. They checked the map and went anyway. 🚗 True story. Would you get in?
+Idaho had a beaver problem. And a pile of old parachutes. 🦫🪂 True story. Would you volunteer after Geronimo?
 
-#history #animation #truestory #cars #paris
+#history #animation #truestory #beaver #idaho
 
-3D models (Sketchfab, CC BY 4.0, changed by us): "1905 0-4-0 two foot gauge, 7 ton Locomotive #9" by Petra54, "Vintage Bicycle" by VladNeko, "HORSE [DRAFT HORSE]" by BlueMesh, "seagull v1" by Julian Johnson-Mortimer.
+3D models (Sketchfab, CC BY 4.0, changed by us): "Beechcraft C18 S" by helijah, "1938 Vairogs V8 flatbed truck (Ford based)" by Libau Media, "Old Cart" by Lyskilde, "Capybara" by artoire, "HORSE [DRAFT HORSE]" by BlueMesh.
 ~~~~
