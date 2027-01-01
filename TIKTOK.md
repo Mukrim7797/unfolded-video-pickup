@@ -1,23 +1,12 @@
 # TikTok captions
 
-## Video 15: The Warship Made of Ice and Sawdust
-Post it on 2026-12-31 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
+## Video 19: Why Scientists Hired a Ferret in a Diaper
+Post it on 2027-01-02 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
 
 ~~~~text
-A 2,000-foot warship made of ice and sawdust. They really tested it. 🧊🚢 Would you get on board?
+The cheapest scientist in America wore a diaper. 🧷⚛️ Her name was Felicia. True story.
 
-#history #animation #truestory #engineering #ww2history
+#ferret #science #physics #animation #doyouknow
 
-3D models (Sketchfab, CC BY 4.0, changed by us): Spitfire by Renafox, Hurricane by manilov.ap, Willys jeep by SpatialNeglect, 1938 flatbed truck by Libau Media
-~~~~
-
-## Video 16: Why This Train Barks Like a Dog
-Post it on 2027-01-01 at 17:30 (Sri Lanka time). Choose Everyone and turn on the AI label.
-
-~~~~text
-This train barks at deer. It really worked. 🚃🐶🦌 Would you jump?
-
-#japan #trains #animation #doyouknow #deer
-
-3D models (Sketchfab, CC BY 4.0, changed by us): Little Buck 2.0 by TheCaitasaurus, Husky! by sneakyracc
+3D model (Sketchfab, CC BY 4.0, changed by us): Ferret by SDPM Esare
 ~~~~
